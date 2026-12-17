@@ -1,0 +1,50 @@
+name: CI
+
+on: push
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: window_locator
+          POSTGRES_PASSWORD: window_locator
+          POSTGRES_DB: window_locator
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -h 127.0.0.1 -U window_locator"
+          --health-interval 2s --health-timeout 3s --health-retries 30
+    env:
+      DATABASE_URL: postgresql+psycopg://window_locator:window_locator@127.0.0.1:5432/window_locator
+      TEST_DATABASE_URL: postgresql+psycopg://window_locator:window_locator@127.0.0.1:5432/window_locator_test
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          version: "0.10.10"
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: make setup
+      - run: make lint
+      - run: make test
+      - run: npm --prefix frontend run build
+
+  # Cloud agents depend on this script, so check it in the kind of container they start from.
+  agent-setup:
+    runs-on: ubuntu-24.04
+    container: ubuntu:24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - run: bash scripts/agent_setup.sh && make test
+      - name: Safe to run again
+        run: bash scripts/agent_setup.sh
