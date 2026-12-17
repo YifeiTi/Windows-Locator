@@ -4,20 +4,80 @@ Only Codex edits this file. Update it at the end of every session, finished or n
 Write it for a fresh session that has no chat history.
 
 ## Current
-- Milestone: none yet
-- Role: reviewer for M0–M5, builder for M6, M7, M9 (see docs/ASSIGNMENTS.md)
-- Branch: none
-- PR: none
-- State: not started
+- Milestone: onboarding only; M0 scaffold remains the other agent's assignment.
+- Role: reviewer for M0–M5 and M8; builder for M6, M7, and M9 (see docs/ASSIGNMENTS.md).
+- Branch: `codex/m0-onboarding`, based on `origin/main` at `786cc62`.
+- PR: onboarding PR from this branch to `main`.
+- State: onboarding complete; no application code written or milestone implementation started.
 
 ## Done this session
-- 
+- Read AGENTS.md, all of docs/PLAN.md (especially §9), docs/COLLABORATION.md,
+  docs/ASSIGNMENTS.md, docs/DECISIONS.md, both handoff files, and the PR template.
+- Fetched origin, verified a clean starting tree, and reviewed the available origin/main log
+  (one starter-document commit). The repository has no application, Makefile, or test suite yet.
+- Confirmed the project: a phone-friendly PWA with a tappable store map, size/detail search,
+  and location-specific photo scans that propose inventory changes for human review.
+- Confirmed the safety boundaries: integer sixteenths via dimensions.py, width × height,
+  inventory service plus event in the same transaction, scan commit as the only AI-to-inventory
+  path, and size prefill only for final clear label readings. Visual estimates stay hints;
+  server readability rules are pure, tested, and never upgrade the model rating.
+- No implementation decisions made; docs/DECISIONS.md remains unchanged. No migrations,
+  dependencies, generated files, secrets, or real store photos added.
 
 ## Next step
-- Review the M0 PR when Claude opens it.
+- Stop after opening the onboarding PR. Wait for the human to request review of Claude Code's
+  M0 scaffold PR; do not implement M0 or start M6 now.
+- For reviews, follow docs/COLLABORATION.md: run lint/tests, check every done-when item and
+  hard rule, inspect conflict hot spots and documentation, then post one review comment with
+  Blocking / Should fix / Nit findings and Approve or Request changes. Never push to the
+  builder's branch. Pay attention to M1 scan schema and parsing, M2 transaction boundaries,
+  and M3 generated API types because M6 depends on them.
+- Build M6 on `codex/m6-scan-pipeline` only after M3 merges; it may run alongside M4–M5.
+  Build M7 on `codex/m7-scan-ui` after both M5 and M6 merge. Review M8, then build M9 on
+  `codex/m9-deploy` after M8 merges. Before code, present the milestone plan and wait for
+  the human's "approved".
 
 ## Blocked on / questions for the human
-- 
+- Naming: the human now names the other agent Claude Code; committed assignments, branch
+  prefixes, prompts, and `docs/handoff/cursor.md` still use Cursor. Preserve those existing
+  identifiers until the human updates the protocol; agents must not edit ASSIGNMENTS.md or
+  the other agent's handoff.
+- Manual correction versus the literal P0 wording: PLAN §9 explicitly allows typing sizes on
+  amber/red cards and "Use this reading" on eligible amber cards, but the review rule calls
+  any size reaching inventory from a non-clear detection P0. Before M6 implementation,
+  clarify how reviewed human-entered values are distinguished from AI values without
+  upgrading model readability. No rule change or implementation choice made here.
+- Atomic commit: service functions normally commit or raise, while scan commit must apply all
+  accepted detections, events, and the scan status in one transaction. Review M2 for a reusable
+  inventory operation that participates in the caller's transaction; avoid per-card commits.
+  Concurrent scan commits, stale match_item_id values, and inventory edits during review also
+  need explicit validation/locking. Repeat commit is already specified to return 409 without
+  further mutations; "idempotent" in the M6 checklist must retain that behavior.
+- Readability edge cases: specify precedence for contradictory model fields, what happens when
+  only one dimension parses, and how whole-number rules apply when only one dimension is
+  integral. General parsing rounds to sixteenths, so scan validation must inspect the original
+  fraction/transcription before normalization. Confidence may downgrade, never establish clear.
+- Retake/lifecycle contract: the schema has no per-detection processing/error state despite the
+  retake endpoint requiring it. Define how concurrent retakes, edits, discard, commit, retries,
+  and process restart interact; whether close-ups count toward the six-photo limit; and which
+  photo anchors each bbox after a retake. Preserve the overview outline and use the close-up's
+  coordinate space for its label crop. Background tasks are not durable across app restarts.
+- Duplicate/count semantics: identical sizes/types can be different physical windows. The
+  specified Reject default is a review hint, not evidence that an actual duplicate exists.
+  Clarify null/empty label comparisons, detection quantity (not in the extraction schema),
+  and quantity when merging into an existing stack. Photos never justify auto-removal.
+- Evaluation is a real M6 completion dependency: obtain 15–30 private store photos with measured
+  truth, including hard labels and close-ups, and 3–4 representative label formats. Keep them
+  gitignored. Report all §9 metrics with zero clear-but-wrong on that set; mock tests cannot
+  establish real accuracy. Confirm unit-size versus rough-opening conventions with the owners.
 
 ## Things the other agent should know
-- 
+- The repo is our shared memory; record cross-agent API/service changes in DECISIONS.md under
+  the relevant milestone and in your own handoff. The human approves implementation plans
+  and merges PRs. Use agent-owned branches and the `Agent: codex` commit trailer here.
+- Before opening/updating a PR, fetch and rebase on origin/main. After the parallel lane merges,
+  rebase again. Reparent only our unapplied migration if needed (one head, no merge migration),
+  regenerate API types and lock files, and keep both agents' route registrations alphabetical.
+- This onboarding changes only this handoff file. Application lint/tests and 390px/1280px UI
+  checks are not applicable: the starter repo has no application or executable checks yet.
+  Validate the documentation diff with `git diff --check`.
