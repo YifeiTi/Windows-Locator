@@ -7,7 +7,8 @@ Write it for a fresh session that has no chat history.
 - Milestone: onboarding only; M0 scaffold remains the other agent's assignment.
 - Role: reviewer for M0–M5 and M8; builder for M6, M7, and M9 (see docs/ASSIGNMENTS.md).
 - Branch: `codex/m0-onboarding`, based on `origin/main` at `786cc62`.
-- PR: onboarding PR from this branch to `main`.
+- PR: [#1 — Codex onboarding](https://github.com/YifeiTi/Windows-Locator/pull/1), draft,
+  targeting `main`.
 - State: onboarding complete; no application code written or milestone implementation started.
 
 ## Done this session
@@ -23,6 +24,9 @@ Write it for a fresh session that has no chat history.
   server readability rules are pure, tested, and never upgrade the model rating.
 - No implementation decisions made; docs/DECISIONS.md remains unchanged. No migrations,
   dependencies, generated files, secrets, or real store photos added.
+- Documentation diff check passed. Committed with the required trailer, rebased on origin/main,
+  pushed this branch, and opened draft PR #1. The GitHub connector returned 404; PR creation
+  succeeded through the GitHub API using the existing local Git authentication.
 
 ## Next step
 - Stop after opening the onboarding PR. Wait for the human to request review of Claude Code's
