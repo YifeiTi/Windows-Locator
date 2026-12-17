@@ -1,0 +1,32 @@
+# Secrets and local config
+.env
+.env.*
+!.env.example
+
+# Agent consults (local only)
+.consult/
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Frontend
+node_modules/
+dist/
+*.tsbuildinfo
+coverage/
+
+# Photos: never commit real store photos
+/backend/var/
+/backend/tests/fixtures/scan_photos/
+
+# Editors and OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
