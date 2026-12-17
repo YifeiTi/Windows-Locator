@@ -1,0 +1,23 @@
+# Development database. The app and Caddy join under a "prod" profile in M9.
+# Ports and COMPOSE_PROJECT_NAME come from .env, so two clones can run side by side.
+services:
+  db:
+    image: postgres:16
+    environment:
+      # Development-only credentials; the port is published on this computer only.
+      POSTGRES_USER: window_locator
+      POSTGRES_PASSWORD: window_locator
+      POSTGRES_DB: window_locator
+    ports:
+      - "127.0.0.1:${DB_PORT:-5432}:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      # -h 127.0.0.1 skips the temporary socket-only server that runs during first start.
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "window_locator"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  db_data:
