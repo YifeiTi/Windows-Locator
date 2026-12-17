@@ -6,16 +6,17 @@ Write it for a fresh session that has no chat history.
 ## Current
 - Milestone: onboarding only; M0 scaffold remains the other agent's assignment.
 - Role: reviewer for M0–M5 and M8; builder for M6, M7, and M9 (see docs/ASSIGNMENTS.md).
-- Branch: `codex/m0-onboarding`, based on `origin/main` at `786cc62`.
-- PR: [#1 — Codex onboarding](https://github.com/YifeiTi/Windows-Locator/pull/1), draft,
+- Branch: `codex/m0-onboarding`, rebased on `origin/main` at `afe482e`.
+- PR: [#1 — Codex onboarding](https://github.com/YifeiTi/Windows-Locator/pull/1), ready for review,
   targeting `main`.
 - State: onboarding complete; no application code written or milestone implementation started.
 
 ## Done this session
 - Read AGENTS.md, all of docs/PLAN.md (especially §9), docs/COLLABORATION.md,
   docs/ASSIGNMENTS.md, docs/DECISIONS.md, both handoff files, and the PR template.
-- Fetched origin, verified a clean starting tree, and reviewed the available origin/main log
-  (one starter-document commit). The repository has no application, Makefile, or test suite yet.
+- During initial onboarding, fetched origin, verified a clean starting tree, and reviewed the
+  available origin/main log (one starter-document commit). The repository has no application,
+  Makefile, or test suite yet.
 - Confirmed the project: a phone-friendly PWA with a tappable store map, size/detail search,
   and location-specific photo scans that propose inventory changes for human review.
 - Confirmed the safety boundaries: integer sixteenths via dimensions.py, width × height,
@@ -27,10 +28,21 @@ Write it for a fresh session that has no chat history.
 - Documentation diff check passed. Committed with the required trailer, rebased on origin/main,
   pushed this branch, and opened draft PR #1. The GitHub connector returned 404; PR creation
   succeeded through the GitHub API using the existing local Git authentication.
+- Follow-up: fetched origin twice, read the Claude protocol, assignments, decisions, both
+  handoffs, AGENTS.md Hard rule 5 / Conventions / Code Review Rules, and PLAN §§5 and 9.
+  Rebased onto `afe482e`, keeping the full Codex handoff when it conflicted with the template.
+- The fetched main contains the Claude naming changes, but not the stated six M6 resolutions:
+  its relevant AGENTS.md rules and PLAN scan schema/readability sections still have the
+  original wording. Statuses below describe the committed spec actually available at `afe482e`.
+- Preserved pre-existing local documentation edits before rebasing in stash
+  `1e1f4cf14ec88ec2ae7575a0fe9087c9a4a6954f`, named
+  `pre-onboarding-rebase local documentation edits 2026-12-17`. Most match main's naming
+  changes; the stash also retains the old root COLLABORATION.md and template handoff. Do not
+  blindly reapply it over the current handoff. No pre-existing edits were discarded.
 
 ## Next step
-- Stop after opening the onboarding PR. Wait for the human to request review of Claude Code's
-  M0 scaffold PR; do not implement M0 or start M6 now.
+- Stop after pushing the handoff update and marking PR #1 ready for review. Wait for the human
+  to request review of Claude Code's M0 scaffold PR; do not implement M0 or start M6 now.
 - For reviews, follow docs/COLLABORATION.md: run lint/tests, check every done-when item and
   hard rule, inspect conflict hot spots and documentation, then post one review comment with
   Blocking / Should fix / Nit findings and Approve or Request changes. Never push to the
@@ -42,35 +54,41 @@ Write it for a fresh session that has no chat history.
   the human's "approved".
 
 ## Blocked on / questions for the human
-- Naming: the human now names the other agent Claude Code; committed assignments, branch
-  prefixes, prompts, and `docs/handoff/cursor.md` still use Cursor. Preserve those existing
-  identifiers until the human updates the protocol; agents must not edit ASSIGNMENTS.md or
-  the other agent's handoff.
-- Manual correction versus the literal P0 wording: PLAN §9 explicitly allows typing sizes on
+- Naming — RESOLVED: main now consistently uses Claude Code, `claude/m<N>-<slug>`,
+  `Agent: claude`, and `docs/handoff/claude.md`. Follow those identifiers; assignments and
+  the other agent's handoff remain outside Codex's edit scope.
+- M6 concern 1, manual correction versus the literal P0 wording — OPEN in fetched main:
+  PLAN §9 explicitly allows typing sizes on
   amber/red cards and "Use this reading" on eligible amber cards, but the review rule calls
   any size reaching inventory from a non-clear detection P0. Before M6 implementation,
   clarify how reviewed human-entered values are distinguished from AI values without
   upgrading model readability. No rule change or implementation choice made here.
-- Atomic commit: service functions normally commit or raise, while scan commit must apply all
+- M6 concern 2, atomic commit — OPEN in fetched main (AGENTS.md Conventions; PLAN §9 Flow):
+  service functions still normally commit or raise, while scan commit must apply all
   accepted detections, events, and the scan status in one transaction. Review M2 for a reusable
   inventory operation that participates in the caller's transaction; avoid per-card commits.
   Concurrent scan commits, stale match_item_id values, and inventory edits during review also
   need explicit validation/locking. Repeat commit is already specified to return 409 without
   further mutations; "idempotent" in the M6 checklist must retain that behavior.
-- Readability edge cases: specify precedence for contradictory model fields, what happens when
+- M6 concern 3, readability edge cases — OPEN in fetched main (PLAN §9 Readability rules):
+  specify precedence for contradictory model fields, what happens when
   only one dimension parses, and how whole-number rules apply when only one dimension is
   integral. General parsing rounds to sixteenths, so scan validation must inspect the original
   fraction/transcription before normalization. Confidence may downgrade, never establish clear.
-- Retake/lifecycle contract: the schema has no per-detection processing/error state despite the
+- M6 concern 4, retake/lifecycle contract — OPEN in fetched main (PLAN §§5, 6, 9):
+  the schema still has no per-detection processing/error state despite the
   retake endpoint requiring it. Define how concurrent retakes, edits, discard, commit, retries,
   and process restart interact; whether close-ups count toward the six-photo limit; and which
   photo anchors each bbox after a retake. Preserve the overview outline and use the close-up's
   coordinate space for its label crop. Background tasks are not durable across app restarts.
-- Duplicate/count semantics: identical sizes/types can be different physical windows. The
+- M6 concern 5, duplicate/count semantics — OPEN in fetched main (PLAN §9):
+  identical sizes/types can be different physical windows. The
   specified Reject default is a review hint, not evidence that an actual duplicate exists.
   Clarify null/empty label comparisons, detection quantity (not in the extraction schema),
   and quantity when merging into an existing stack. Photos never justify auto-removal.
-- Evaluation is a real M6 completion dependency: obtain 15–30 private store photos with measured
+- M6 concern 6, evaluation — OPEN as an execution dependency; requirements already specified
+  in PLAN §9 Evaluation and M6's done-when checklist. No new resolution appears in fetched main.
+  Obtain 15–30 private store photos with measured
   truth, including hard labels and close-ups, and 3–4 representative label formats. Keep them
   gitignored. Report all §9 metrics with zero clear-but-wrong on that set; mock tests cannot
   establish real accuracy. Confirm unit-size versus rough-opening conventions with the owners.
