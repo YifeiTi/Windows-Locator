@@ -116,10 +116,10 @@ window-locator/
     workflows/ci.yml
   docs/
     PLAN.md
-    COLLABORATION.md          # how Cursor and Codex share this repo
+    COLLABORATION.md          # how Claude Code and Codex share this repo
     ASSIGNMENTS.md            # who builds and reviews each milestone (human-owned)
     DECISIONS.md              # decisions made during milestones
-    handoff/cursor.md
+    handoff/claude.md
     handoff/codex.md
   scripts/
     agent_setup.sh            # prepares a Docker-less container for cloud agents
@@ -586,7 +586,8 @@ engine/session and the Alembic setup with a constraint naming convention. docker
 Postgres 16 and `pg_trgm` enabled. Vite + React + TS + Tailwind, dev proxy for `/api`. Makefile
 targets. ruff, ESLint, pytest with a Postgres test database, Vitest. GitHub Actions running lint
 and tests with a Postgres service.
-Ports and the compose project name come from `.env` (`DB_PORT`, `API_PORT`, `WEB_PORT`,
+`.gitignore` covers `.env`, `.consult/`, `node_modules/`, virtualenvs, build output, local
+photo storage, and `backend/tests/fixtures/scan_photos/`. Ports and the compose project name come from `.env` (`DB_PORT`, `API_PORT`, `WEB_PORT`,
 `COMPOSE_PROJECT_NAME`) so two clones can run side by side. Tests read `DATABASE_URL` /
 `TEST_DATABASE_URL` from env and don't assume Docker. `scripts/agent_setup.sh`: idempotent
 setup for a fresh Ubuntu container without Docker (used as the Codex cloud setup script and by
@@ -671,7 +672,7 @@ lands in S3, and a restore has been tested.
 
 ## 13. Prompts for the coding agents
 
-All prompts, for both Cursor and Codex, are in `docs/COLLABORATION.md`, along with the setup
+All prompts, for both Claude Code and Codex, are in `docs/COLLABORATION.md`, along with the setup
 steps, the per-milestone loop, and how to resolve merge conflicts.
 
 ## 14. Out of scope for v1

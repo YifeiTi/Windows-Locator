@@ -1,25 +1,26 @@
 # AGENTS.md — Window Locator
 
-This file is read automatically by both coding agents on this project, Cursor and Codex.
+Both coding agents on this project follow this file: Codex reads it directly, and Claude Code
+reads it through the one-line import in `CLAUDE.md`.
 Read `docs/PLAN.md` before doing anything. PLAN.md is the source of truth for scope,
 architecture, and decisions. If a prompt conflicts with PLAN.md, stop and ask.
 
 ## Two agents, one repo
 
-Two agents build this project: **Cursor** and **Codex**. You cannot see each other's chats.
+Two agents build this project: **Claude Code** ("Claude" below and in branch names) and **Codex**. You cannot see each other's chats.
 The git repo is the only shared memory, so anything the other agent needs to know must be
 written down in it. Full protocol: `docs/COLLABORATION.md`.
 
 At the start of every session:
 1. `git fetch origin` and check `git status`. Don't start on a dirty tree you don't understand.
 2. Read `docs/ASSIGNMENTS.md` (who builds and reviews each milestone), your own handoff file
-   `docs/handoff/<cursor|codex>.md`, the other agent's handoff file, and `docs/DECISIONS.md`.
+   `docs/handoff/<claude|codex>.md`, the other agent's handoff file, and `docs/DECISIONS.md`.
 3. Skim `git log --oneline -20 origin/main` for what merged since your last session.
 
 While working:
-- Only commit to branches named for you: `cursor/m<N>-<slug>` or `codex/m<N>-<slug>`.
+- Only commit to branches named for you: `claude/m<N>-<slug>` or `codex/m<N>-<slug>`.
   Never commit to the other agent's branch. Never push to `main`; the human merges PRs.
-- Add the trailer `Agent: cursor` or `Agent: codex` to every commit message.
+- Add the trailer `Agent: claude` or `Agent: codex` to every commit message.
 - Only edit your own handoff file. Never edit `docs/ASSIGNMENTS.md` (the human owns it).
 - Record decisions under your milestone's heading in `docs/DECISIONS.md`, never at the end of
   the file, so parallel branches don't conflict.
@@ -28,6 +29,21 @@ At the end of every session, even an unfinished one: commit and push your branch
 commit is fine), update your handoff file so a fresh session with no chat history can
 continue, and record any decisions. A review session has no branch of its own: its PR comment
 is the record, and you update your handoff file the next time you're on one of your branches.
+
+### Direct consults (same computer only)
+
+The builder may ask the other agent a question directly by running the other's command-line
+tool, as described in `docs/COLLABORATION.md`: Claude runs `codex exec`, and Codex runs
+`claude -p --permission-mode plan`. Rules:
+- Write each round's question to `.consult/<topic>/q<n>.md` (gitignored) and save the reply as
+  `a<n>.md` next to it. At most 3 rounds per topic. If you still disagree after that, bring
+  both views to the human.
+- If you are the agent being consulted: you are read-only. Skip the start- and end-of-session
+  steps, don't fetch, don't commit, and don't edit any file. Answer the latest question, citing
+  `docs/PLAN.md` sections or file:line for every claim.
+- A consult's chat is not shared memory. Summarize the outcome where the human and future
+  sessions will see it: in the plan you send the human, the PR description, or `docs/DECISIONS.md`.
+- A consult never replaces the PR review, and agreeing in a consult is not "approved".
 
 ## How we work
 

@@ -1,5 +1,5 @@
 ## Milestone
-M<N> — <name>. Builder: <cursor|codex>. Reviewer: <codex|cursor>.
+M<N> — <name>. Builder: <claude|codex>. Reviewer: <codex|claude>.
 
 ## What changed
 - 

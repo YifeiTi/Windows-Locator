@@ -1,6 +1,6 @@
-# Cursor handoff
+# Claude handoff
 
-Only Cursor edits this file. Update it at the end of every session, finished or not.
+Only Claude edits this file. Update it at the end of every session, finished or not.
 Write it for a fresh session that has no chat history.
 
 ## Current

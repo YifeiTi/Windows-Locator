@@ -5,7 +5,7 @@ milestone you're working on, never at the end of the file, so parallel branches 
 conflict. Number new decisions `M<N>-<k>` (for example `M3-2`) so two lanes can't pick the
 same number.
 
-Format: **M3-2 (cursor). Short title.** What was decided, why, and what it affects.
+Format: **M3-2 (claude). Short title.** What was decided, why, and what it affects.
 
 If a decision contradicts PLAN.md, don't record it here. Stop and ask the human.
 

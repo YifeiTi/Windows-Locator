@@ -14,7 +14,7 @@ Write it for a fresh session that has no chat history.
 - 
 
 ## Next step
-- Review the M0 PR when Cursor opens it.
+- Review the M0 PR when Claude opens it.
 
 ## Blocked on / questions for the human
 - 
