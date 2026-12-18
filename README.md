@@ -30,6 +30,9 @@ make setup
 
 Run `make setup` again whenever `uv.lock` or `package-lock.json` changes.
 
+If a Postgres is already installed on this computer, it probably uses port 5432, and the app
+reports "password authentication failed". Set `DB_PORT=5433` in `.env` to use another port.
+
 ## Run
 
 Start Docker Desktop, then:
