@@ -1,0 +1,10 @@
+@import "tailwindcss";
+
+@theme {
+  --color-concrete: #dcdfe2;
+  --color-ink: #1f2a33;
+  --color-frame: #ffffff;
+  --color-glass: #7fb1bf;
+  --color-safety: #f2c230;
+  --color-signal: #c8412f;
+}
